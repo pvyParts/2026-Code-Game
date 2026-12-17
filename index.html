@@ -15,6 +15,7 @@
         <span class="goal-text" id="goal-text">Clocking in…</span>
         <div class="goal-progress"><div class="goal-bar"><div id="goal-fill"></div></div><span id="goal-value"></span></div>
       </div>
+      <button id="skip-day" hidden title="Debug: jump to the next day (N)">Skip day ▸▸</button>
       <div id="clock" title="Time left in this experiment">--:--</div>
     </header>
 
@@ -26,17 +27,23 @@
         </span>
         <span class="tool-name">Pipette</span><span class="tool-key" data-key="1">1</span>
       </button>
-      <button class="tool locked" data-tool="agitator" title="Agitator (2)" disabled>
+      <button class="tool locked" data-tool="agitator" title="Agitator (2)" aria-disabled="true">
         <span class="tool-icon">
           <svg viewBox="0 0 32 32"><path d="M4 10h14M4 16h18M4 22h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 9l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </span>
-        <span class="tool-name">Agitator</span><span class="tool-key" data-key="2">Day 3</span>
+        <span class="tool-name">Agitator <span class="tool-mode"></span></span><span class="tool-key" data-key="2">Day 2</span>
       </button>
-      <button class="tool locked" data-tool="incubator" title="Incubator (3)" disabled>
+      <button class="tool locked" data-tool="zapper" title="UV Zapper (4)" aria-disabled="true">
+        <span class="tool-icon">
+          <svg viewBox="0 0 32 32"><path d="M18 3L8 18h7l-2 11 11-16h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="tool-name">Zapper</span><span class="tool-key" data-key="4">Day 2</span>
+      </button>
+      <button class="tool locked" data-tool="incubator" title="Incubator (3)" aria-disabled="true">
         <span class="tool-icon">
           <svg viewBox="0 0 32 32"><path d="M13 5h6v14a6 6 0 1 1-6 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="23" r="2.6" fill="currentColor"/></svg>
         </span>
-        <span class="tool-name">Incubator</span><span class="tool-key" data-key="3">Day 15</span>
+        <span class="tool-name">Incubator <span class="tool-mode"></span></span><span class="tool-key" data-key="3">Day 3</span>
       </button>
 
       <div class="budget">
@@ -56,6 +63,10 @@
       <div class="panel-title">MONITOR <span class="sub">trait averages</span></div>
       <canvas id="graph"></canvas>
       <div id="legend"></div>
+      <div id="hist-wrap" hidden>
+        <div class="panel-title">DISTRIBUTION <span class="sub" id="hist-sub">red = too slow</span></div>
+        <canvas id="hist"></canvas>
+      </div>
       <div class="stats">
         <div><span class="k">Cells</span><span id="stat-cells" class="v">0</span></div>
         <div><span class="k">Generation</span><span id="stat-gen" class="v">0</span></div>

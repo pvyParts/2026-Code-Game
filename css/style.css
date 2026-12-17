@@ -161,3 +161,51 @@ button { font: inherit; color: inherit; }
 #card table.res td:last-child { text-align: right; font-family: var(--mono); font-weight: 700; }
 #card-layer[hidden], #paused[hidden] { display: none; }
 #card.results .brief, #card.results h2 { padding-right: 110px; }
+
+/* pipette cooldown: a bar along the bottom of the button that drains */
+.tool { position: relative; overflow: hidden; }
+.tool.cooling::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--cd, 0) * 100%); background: var(--accent); opacity: 0.8; }
+
+#hist-wrap[hidden] { display: none; }
+#hist { width: 100%; height: 90px; background: #0b1011; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 10px; display: block; }
+
+#skip-day { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; padding: 5px 10px; border: 1px dashed var(--warn); color: var(--warn); background: transparent; border-radius: 4px; cursor: pointer; }
+#skip-day[hidden] { display: none; }
+#skip-day:hover { background: rgba(255,138,107,0.1); }
+
+.tool-mode { font-family: var(--mono); font-size: 10px; color: #ffa05a; margin-left: 4px; }
+.tool.chill .tool-mode { color: #96cdff; }
+.tool[data-tool="incubator"]:not(.locked) .tool-icon { color: #ffa05a; }
+.tool[data-tool="incubator"].chill:not(.locked) .tool-icon { color: #96cdff; }
+
+/* ---------- publication ---------- */
+#card.paper { width: min(900px, 94%); max-height: 94%; overflow: auto; padding: 22px 30px 20px 58px; font-family: Georgia, 'Times New Roman', serif; }
+#card.paper .paper-head { display: flex; justify-content: space-between; align-items: flex-start; }
+#card.paper .accepted { font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 0.18em; color: #2f8a5c; border: 3px solid currentColor; border-radius: 4px; padding: 4px 10px; transform: rotate(4deg); text-align: center; line-height: 1.1; margin-right: 4px; }
+#card.paper .accepted small { display: block; font-size: 9px; letter-spacing: 0.1em; font-weight: 400; }
+#card.paper .paper-title { font-size: 25px; line-height: 1.2; margin: 8px 0 8px; font-weight: 700; }
+#card.paper .authors { font-size: 15px; }
+#card.paper .affil { font-size: 11px; color: #7d776a; margin: 3px 0 12px; font-style: italic; }
+#card.paper .paper-body { display: grid; grid-template-columns: 1fr 280px; gap: 22px; border-top: 1px solid rgba(0,0,0,0.12); padding-top: 12px; }
+#card.paper .sec { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: #8a8475; margin: 2px 0 4px; }
+#card.paper .abstract { margin: 0 0 12px; font-size: 14px; line-height: 1.5; text-align: justify; }
+#card.paper table.res { font-family: inherit; font-size: 13px; }
+#card.paper table.res td.t { font-family: var(--mono); font-size: 12px; font-weight: 400; color: #6d675b; text-align: right; }
+#card.paper table.res td.b { color: #b08a2c; text-align: center; width: 20px; }
+#card.paper .facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #5d574b; margin-top: 10px; }
+#card.paper .facts b { font-family: var(--mono); color: #2f2e29; }
+#card.paper .fig { margin: 0; }
+#card.paper #specimen { width: 280px; height: 250px; display: block; border-radius: 4px; border: 1px solid #cfc6b1; }
+#card.paper figcaption { font-size: 11.5px; line-height: 1.4; color: #5d574b; margin-top: 6px; }
+#card.paper .verdict { margin: 14px 0 0; border-top: 1px dashed #c9c0aa; padding-top: 12px; font-family: system-ui, sans-serif; }
+
+/* ---------- tool hover cards ---------- */
+#tool-tip { position: fixed; z-index: 20; width: 260px; background: #0f1718; border: 1px solid var(--accent); border-radius: 6px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--ink, #d9ece7); box-shadow: 0 8px 24px rgba(0,0,0,0.5); pointer-events: none; }
+#tool-tip[hidden] { display: none; }
+#tool-tip.locked { border-color: var(--line); opacity: 0.9; }
+#tool-tip .tt-name { font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+#tool-tip .tt-key { font-family: var(--mono); font-size: 10px; color: var(--ink-dim); letter-spacing: 0.08em; }
+#tool-tip ul { margin: 6px 0; padding-left: 16px; }
+#tool-tip li { margin: 2px 0; }
+#tool-tip .tt-cost { font-family: var(--mono); font-size: 10.5px; color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 5px; }
+.tool[data-tool="agitator"] .tool-mode { color: var(--accent); }
